@@ -4,15 +4,6 @@ A personal portfolio and blog website by **Dan Kerubin A. Diarota**, a fourth-ye
 
 This project documents my academic journey, On-the-Job Training (OJT) experience, and growth as an aspiring web or game developer.
 
-## Live Website
-
-After deployment, the live site should be available at:
-
-- Vercel (recommended): your Vercel project URL
-- GitHub Pages (optional): https://kradesss.github.io/cs-journey/
-
-> Note: The repository/site URLs above should only be used after the repository is actually created and deployed.
-
 ## Project Purpose
 
 **CS Journey** was built as a personal portfolio blog to:
@@ -28,21 +19,28 @@ After deployment, the live site should be available at:
 - Royal purple theme with **dark mode as default**
 - Light mode toggle (saved using `localStorage`)
 - Responsive design for desktop, tablet, and mobile
-- Sticky navigation with mobile menu
+- Sticky navigation with mobile menu (accessible open/close labels)
+- Semantic `main` landmarks and visible keyboard focus indicators
 - Home page with hero, featured posts, skills preview, and reflection section
 - About page with profile card, skills, goals, timeline, and featured projects
-- Blog listing page with category filter (All / Academic / OJT / Reflection)
-- 8 individual blog post pages
-- Contact page with working email/GitHub links and a mailto contact form
+- Blog listing page with category filter + search (working together)
+- Friendly “no posts found” empty state for blog search/filter
+- 8 individual blog post pages (separate HTML files)
+- Article reading progress bar (on blog article pages)
+- Back-to-top button (shows after scrolling)
+- Contact page with email/GitHub links, **Send Email** mailto button, and **Copy Email** button
+- Contact form mailto helper with basic validation (opens the user’s email app; does not send directly)
 - Profile image support with automatic initials fallback (`DK`) if no photo is found
 - Original CSS-based decorative cover art (no broken image placeholders)
+- Custom `404.html` page for static hosting
 
 ## Pages
 
 - `index.html` — Home
 - `about.html` — About Me
-- `blog.html` — Blog listing
+- `blog.html` — Blog listing (search + filter)
 - `contact.html` — Contact
+- `404.html` — Custom not-found page
 - `blog/first-year-foundations.html` — First Year reflection
 - `blog/second-year-growth.html` — Second Year reflection
 - `blog/third-year-challenges.html` — Third Year reflection
@@ -56,7 +54,7 @@ After deployment, the live site should be available at:
 
 - **HTML5** — page structure and content
 - **CSS3** — styling, layout, responsive design, and theme colors
-- **Vanilla JavaScript** — mobile menu, theme toggle, blog filter, and form helper
+- **Vanilla JavaScript** — menu, theme toggle, blog search/filter, form helper, copy email, progress bar, back-to-top
 
 No frameworks, no build tools, and no backend are required.
 
@@ -68,6 +66,7 @@ cs-journey/
 ├── about.html
 ├── blog.html
 ├── contact.html
+├── 404.html
 ├── README.md
 ├── CONTENT_CHECKLIST.md
 ├── TESTING_CHECKLIST.md
@@ -104,6 +103,15 @@ Because this is a static website, you can run it in simple ways:
 2. Install the **Live Server** extension (if not installed).
 3. Right-click `index.html` and choose **Open with Live Server**.
 
+### Option 3: Local HTTP server (recommended for testing)
+From the project folder:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
 ## How to Add or Replace the Profile Picture
 
 The website is already prepared for a profile photo.
@@ -117,13 +125,13 @@ The website is already prepared for a profile photo.
 4. Refresh the website.
 
 If `profile.jpg` exists, the site will display it automatically.  
-If it does not exist, the site will show the **DK** initials placeholder (no broken image).
+If it does not exist, the site will show the **DK** initials placeholder (no broken image icon).
 
 ## How to Edit Content
 
-- **Personal info / text:** edit the HTML files (`index.html`, `about.html`, `contact.html`, and files in `blog/`).
+- **Personal info / text:** edit the HTML files (`index.html`, `about.html`, `contact.html`, `404.html`, and files in `blog/`).
 - **Colors / layout / styles:** edit `css/style.css`.
-- **Menu, dark mode, filter, form behavior:** edit `js/main.js`.
+- **Menu, dark mode, search/filter, copy email, progress bar, back-to-top:** edit `js/main.js`.
 
 The code includes comments to make it easier to understand during recitation.
 
@@ -136,6 +144,8 @@ The code includes comments to make it easier to understand during recitation.
 4. Click **Add New Project** and import the repository.
 5. Framework preset: **Other** (no build command needed).
 6. Click **Deploy**.
+
+Vercel can serve `404.html` as the custom not-found page for static sites.
 
 ### Deploy to GitHub Pages (alternative)
 1. Push the project to a GitHub repository.
@@ -157,12 +167,13 @@ git remote add origin https://github.com/Kradesss/cs-journey.git
 git push -u origin main
 ```
 
-> Only run the remote/push commands after creating the `cs-journey` repository on GitHub.
+> Only run the remote/push commands after creating the `cs-journey` repository on GitHub. Do not connect to a remote that does not exist.
 
 ## Content Notes
 
-- The OJT posts and final reflection are based on the actual OJT information provided.
+- The OJT posts and final reflection are based on the information provided for this project.
 - The first-year to third-year academic posts are written as editable drafts and should be reviewed for personal accuracy before final submission.
+- OJT dates, reported training hours, and some project details should be verified before final submission (see `CONTENT_CHECKLIST.md`).
 - No fake screenshots, fake metrics, or unverified claims were added.
 
 ## Author

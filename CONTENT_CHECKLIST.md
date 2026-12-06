@@ -17,17 +17,19 @@ Use this checklist to review and confirm the website content before final submis
 - [x] Theme: **Royal Purple**
 - [x] Default Appearance: **Dark Mode**
 
-## Confirmed OJT Information (provided by user)
+## OJT Information (verify before final submission)
 
-- [x] Company: **Fragranza Olio / P.C.M. Cosmetic Products Trading**
+The following OJT details are currently used on the website based on the content provided earlier. Please confirm they are final/correct:
+
+- [ ] Company: **Fragranza Olio / P.C.M. Cosmetic Products Trading** (confirm official name format to display)
 - [x] Department: **IT Department**
-- [x] Location: **Dasmariñas City, Cavite**
-- [x] Training Period: **August 4 to November 5, 2026**
+- [ ] Location: **Dasmariñas City, Cavite**
+- [ ] Training Period: **August 4 to November 5, 2026**
 - [x] Required Training Hours: **500**
-- [x] Reported Training Hours: **504**
-- [x] Weekly Reports: **13**
+- [ ] Reported Training Hours: **504**
+- [ ] Weekly Reports: **13**
 
-## Confirmed OJT Activities (provided by user)
+## OJT Activities (review for accuracy)
 
 - [x] Daily Time Record system development
 - [x] Inventory system analysis and documentation
@@ -39,10 +41,20 @@ Use this checklist to review and confirm the website content before final submis
 - [x] Computer troubleshooting
 - [x] Software installation and updates
 
-## Confirmed Thesis Information (provided by user)
+## Thesis / Project Information (verify before final submission)
 
-- [x] Thesis title: **DEVELOPMENT OF AN AI-ASSISTED WEB-BASED HYBRID WORK TASK MANAGEMENT AND ACCOMPLISHMENT MONITORING SYSTEM USING A PRIORITY-BASED SCHEDULING ALGORITHM FOR MACROLOGIC DIVERSIFIED TECHNOLOGIES INC. - CAVITE**
+- [ ] Thesis title (currently displayed on the site):
+  **DEVELOPMENT OF AN AI-ASSISTED WEB-BASED HYBRID WORK TASK MANAGEMENT AND ACCOMPLISHMENT MONITORING SYSTEM USING A PRIORITY-BASED SCHEDULING ALGORITHM FOR MACROLOGIC DIVERSIFIED TECHNOLOGIES INC. - CAVITE**
+- [ ] Confirm the thesis title is final and exact
+- [ ] Confirm naming the company in the thesis title is allowed for your portfolio
 - [x] Described as an **ongoing academic thesis project** (not a commercially deployed product)
+
+## Featured Projects (verify descriptions)
+
+- [ ] **AI-Assisted Hybrid Work Task Management System** — confirm description is accurate
+- [ ] **Daily Time Record System** — confirm your role/activities are described accurately
+- [ ] **Inventory System** — confirm your role/activities are described accurately
+- [ ] **Fragranza Olio Website** — confirm your role/activities are described accurately
 
 ## Items to Review Before Final Submission
 
@@ -55,41 +67,26 @@ Use this checklist to review and confirm the website content before final submis
 ### Academic Posts (Editable Drafts - please verify)
 These posts were written as **personal but general reflections** based on the themes you provided. Review them for accuracy:
 
-- [ ] **First Year post** (`blog/first-year-foundations.html`)
-  - Confirm the story matches your real first-year experience
-  - Add or remove details (no specific subjects/grades were invented)
-- [ ] **Second Year post** (`blog/second-year-growth.html`)
-  - Confirm it reflects your actual experience
-  - Adjust Python/Java mentions if you want to be more specific
-- [ ] **Third Year post** (`blog/third-year-challenges.html`)
-  - Confirm it reflects your actual experience
-  - Add any web/software experiences you personally remember (only if true)
-- [ ] **Fourth Year post** (`blog/fourth-year-future-goals.html`)
-  - Confirm thesis description feels accurate
-  - Confirm you are comfortable naming Macrologic Diversified Technologies Inc. - Cavite as in the title
+- [ ] **First Year post** (`blog/first-year-foundations.html`) — confirm it matches your real experience
+- [ ] **Second Year post** (`blog/second-year-growth.html`) — confirm it matches your real experience
+- [ ] **Third Year post** (`blog/third-year-challenges.html`) — confirm it matches your real experience
+- [ ] **Fourth Year post** (`blog/fourth-year-future-goals.html`) — confirm thesis details and wording
 
-### OJT Posts (Based on provided info - review for tone/accuracy)
+### OJT Posts (review for tone/accuracy)
 - [ ] **OJT Post 1** (`blog/ojt-experience.html`) — confirm wording is accurate
 - [ ] **OJT Post 2** (`blog/ojt-learning.html`) — confirm wording is accurate
 - [ ] **OJT Post 3** (`blog/ojt-reflection.html`) — confirm wording is accurate
-- [ ] Confirm the OJT dates (August 4 to November 5, 2026) are correct as written
-- [ ] Confirm the 504-hour total is the final number you want displayed
-
-### Projects Section (About Page)
-- [ ] Confirm the 4 featured project descriptions are accurate
-- [ ] Replace or refine descriptions if you want to add more personal detail
-- [ ] Do NOT add fake screenshots, fake links, or claims of full solo development unless true
 
 ### Deployment
 - [ ] Create the GitHub repository (`cs-journey`) when ready
 - [ ] Push the project to GitHub
 - [ ] Deploy to Vercel (or GitHub Pages)
-- [ ] Update any "after deployment/after creation" link text if desired
 - [ ] Test the live URL on mobile and desktop
+- [ ] Confirm `404.html` works on the chosen hosting platform
 
 ## Content Safety Notes
 
-- No specific subject names, grades, or project names were invented for first to third year.
-- No fake metrics, testimonials, or screenshots were added.
-- OJT content uses only the details you provided.
+- No specific subject names, grades, or invented academic achievements were added.
+- No fake screenshots, metrics, testimonials, or fake repository/deployment links were added.
 - The thesis is described as an ongoing academic thesis project.
+- Unverified details are left as checklist items for your confirmation (not marked as confirmed).
