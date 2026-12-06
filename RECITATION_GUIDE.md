@@ -1,15 +1,13 @@
 ﻿# CS Journey - Recitation Guide
 
-This guide will help you explain your website clearly during your recitation.  
-The project was built using **HTML, CSS, and Vanilla JavaScript** only, so you can explain it without advanced concepts.
+This guide helps you explain your website clearly during your recitation.  
+The project uses **HTML, CSS, and Vanilla JavaScript** only, so every feature can be explained in simple terms.
 
 ---
 
-## 1. Project Summary (Short Introduction)
+## 1. Short Project Introduction
 
-You can start like this:
-
-> “My project is called **CS Journey**. It is a personal portfolio and blog website that presents my background as a BS Computer Science student, my academic journey, my OJT experience, and my career goals. I built it using HTML for structure, CSS for design, and simple JavaScript for interactivity.”
+> "My project is called **CS Journey**. It is a personal portfolio and blog website that shows who I am as a BS Computer Science student, my academic journey, my OJT experience, and my career goals. I built it using HTML for structure, CSS for design, and simple JavaScript for interactivity."
 
 ---
 
@@ -17,142 +15,150 @@ You can start like this:
 
 ```text
 cs-journey/
-├── index.html          (Home page)
-├── about.html          (About page)
-├── blog.html           (Blog list page)
-├── contact.html        (Contact page)
-├── css/style.css       (All styles)
-├── js/main.js          (All JavaScript)
-├── images/profile/     (Profile photo location)
-└── blog/               (Individual blog post pages)
+|-- index.html          (Home page)
+|-- about.html          (About page)
+|-- blog.html           (Blog list page with search/filter)
+|-- contact.html        (Contact page)
+|-- 404.html            (Custom not-found page)
+|-- css/style.css       (All styles)
+|-- js/main.js          (All JavaScript)
+|-- images/profile/     (Profile photo location)
+`-- blog/               (8 individual blog post pages)
 ```
 
 **How to explain it:**
-- HTML files contain the content and structure of each page.
-- `style.css` controls the design (colors, layout, spacing, responsiveness).
-- `main.js` controls interactive behavior (menu, dark mode, filter, form).
-- The `blog` folder contains separate pages for each article.
+- Each HTML file is a page.
+- `style.css` controls colors, layout, spacing, and responsive design.
+- `main.js` controls interactive features.
+- The `blog/` folder stores each article as its own HTML page.
 
 ---
 
-## 3. How the Website Works
+## 3. The 3 Main Source Files (for recitation)
 
-### HTML (Structure)
-- Each page has the same main parts: **header/navigation**, **main content**, and **footer**.
-- This makes the website consistent and easy to navigate.
-- Semantic tags like `<header>`, `<section>`, `<article>`, `<nav>`, and `<footer>` were used to organize the content clearly.
+### `index.html` (structure)
+- Contains the header/navigation, hero section, featured posts, skills preview, reflection preview, and footer.
+- Uses semantic tags like `<header>`, `<main>`, `<section>`, `<article>`, `<nav>`, and `<footer>`.
+- The profile area has an image tag and a `DK` placeholder. JavaScript decides which one to show.
 
-### CSS (Design)
-- The design uses a **Royal Purple** theme.
-- **Dark mode is the default**.
-- Light mode works by adding a `light-mode` class to the `<body>`.
-- CSS variables (`:root`) store colors like background, text, and primary color. This makes theme switching easy.
-- The layout uses **Flexbox** and **CSS Grid** for alignment and responsive sections.
-- Media queries adjust the layout for tablets and mobile phones.
+### `css/style.css` (design)
+- Uses CSS variables in `:root` for the Royal Purple dark theme.
+- Has a `body.light-mode` section that changes the variables for light mode.
+- Uses Flexbox and Grid for layout.
+- Uses media queries for mobile/tablet/desktop responsiveness.
+- Includes styles for the reading progress bar, back-to-top button, blog search/filter, and 404 page.
 
-### JavaScript (Interactivity)
-The JavaScript is simple and divided into functions:
-
-1. `setupMobileMenu()`  
-   - Shows/hides the navigation menu on small screens.
-
-2. `setupThemeToggle()`  
-   - Switches between dark and light mode.
-   - Saves the user’s choice in `localStorage` so it stays after refresh.
-
-3. `setupProfileImageFallback()`  
-   - Checks if `images/profile/profile.jpg` exists.
-   - If it exists, the photo is shown.
-   - If not, the **DK** initials placeholder is shown (no broken image).
-
-4. `setupBlogFilter()`  
-   - Filters blog posts by category (All, Academic, OJT, Reflection).
-
-5. `setupContactForm()`  
-   - Validates the form and opens the user’s email app using a `mailto:` link.
+### `js/main.js` (behavior)
+- Runs after the page loads using `DOMContentLoaded`.
+- Calls small functions, one for each feature.
+- Uses simple JavaScript: `querySelector`, `addEventListener`, `classList`, `localStorage`, and `window.scrollTo`.
 
 ---
 
-## 4. Page-by-Page Explanation
+## 4. How the Main Features Work
 
-### Home (`index.html`)
-- Introduces me (Dan Kerubin A. Diarota) and the purpose of CS Journey.
-- Includes a hero section, featured academic posts, OJT highlights, skills preview, and a final reflection preview.
-- Buttons link to the Blog and About pages.
+### Mobile Menu
+- Function: `setupMobileMenu()`
+- When the menu button is clicked, it toggles the `open` class on the nav links.
+- It also updates `aria-expanded` and the button label (`Open menu` / `Close menu`) for accessibility.
 
-### About (`about.html`)
-- Contains my personal information, skills, career goals, and academic timeline.
-- Includes a Featured Projects section with 4 real experiences:
-  1. AI-Assisted Hybrid Work Task Management System (thesis)
-  2. Daily Time Record System (OJT)
-  3. Inventory System (OJT)
-  4. Fragranza Olio Website (OJT)
+### Dark / Light Mode
+- Function: `setupThemeToggle()`
+- Default is dark mode.
+- Clicking the button toggles `body.light-mode`.
+- The choice is saved in `localStorage` with the key `csjourney-theme`.
 
-### Blog (`blog.html`)
-- Displays all 8 blog posts.
-- Has filter buttons to show specific categories.
-- Each card links to a full article page.
+### Profile Image Fallback
+- Function: `setupProfileImageFallback()`
+- The image path is stored in `data-src`.
+- JavaScript tries to load `images/profile/profile.jpg`.
+- If it loads, the photo is shown. If it fails, the DK initials placeholder stays visible.
 
-### Contact (`contact.html`)
-- Shows my email, GitHub, and school details.
-- Includes a contact form that opens an email draft (mailto).
+### Blog Search + Category Filter
+- Function: `setupBlogFilter()`
+- Category buttons filter by `data-category`.
+- The search input checks the post title and description using simple `toLowerCase()` and `indexOf()`.
+- Both filters work together.
+- If no posts match, a friendly empty-state message is shown.
 
-### Blog Post Pages (`blog/*.html`)
-- Each post uses the same article layout for consistency.
-- Includes a cover art banner, article content, takeaway box, and previous/next navigation.
+### Contact Form (Mailto)
+- Function: `setupContactForm()`
+- Checks that all fields are filled.
+- Checks basic email format.
+- Builds a `mailto:` link and opens the user's email app.
+- It does **not** send messages directly from the website.
+
+### Copy Email
+- Function: `setupCopyEmail()`
+- Copies `kevindiarota@gmail.com` using the clipboard API.
+- Shows a confirmation message only when copy succeeds.
+- Uses a fallback method and shows a helpful error if copying fails.
+
+### Reading Progress Bar
+- Function: `setupReadingProgress()`
+- Runs on article pages that have the progress bar element.
+- On scroll, it calculates how much of the page was read and updates the bar width.
+
+### Back to Top Button
+- Function: `setupBackToTop()`
+- The button appears after scrolling down.
+- When clicked, it uses `window.scrollTo({ top: 0, behavior: "smooth" })`.
 
 ---
 
-## 5. Key Features to Demonstrate
+## 5. Responsive Design (Simple Explanation)
 
-During the demo, show these:
-
-1. **Dark/Light mode toggle** (and refresh to show it is saved)
-2. **Responsive design** (resize browser or use mobile view)
-3. **Mobile menu** (on small screen)
-4. **Blog filter** (Academic / OJT / Reflection)
-5. **Profile placeholder** (DK initials when no photo is added)
-6. **Contact form mailto** (opens email app)
-7. **Blog navigation** (open a post and use next/previous links)
+- Desktop: navigation links are shown in one row.
+- Tablet/mobile: the menu becomes a button and the layout stacks into one column.
+- I used media queries at sizes like 1024px, 860px, 700px, and 420px.
+- I tested the layout at 360px, 390px, 768px, 1024px, and 1440px.
 
 ---
 
-## 6. Common Questions and Simple Answers
+## 6. Accessibility Improvements
+
+- The mobile menu button updates `aria-label` and `aria-expanded`.
+- Article pages use one visible page `<h1>` (the page hero title).
+- A semantic `<main>` landmark was added to pages.
+- Visible keyboard focus styles were added (`:focus-visible`).
+- Buttons and links can be used with the keyboard.
+
+---
+
+## 7. Demo Flow (Suggested)
+
+1. Open Home page (show dark mode default).
+2. Toggle light/dark mode and refresh to show it stays saved.
+3. Resize to mobile width and show the hamburger menu.
+4. Open Blog page, use a category filter and search together.
+5. Open an article, scroll to show reading progress and back-to-top.
+6. Open Contact page, show Send Email and Copy Email.
+7. Open `404.html` to show the custom not-found page.
+
+---
+
+## 8. Common Questions and Simple Answers
 
 **Q: Why did you use HTML, CSS, and JavaScript only?**  
-A: Because the project requirements focused on a simple, understandable static website. This also makes it easy to explain and deploy for free.
+A: The project is a static website, so these three are enough. It also makes the code easier to explain and deploy.
 
-**Q: How does dark mode work?**  
-A: The button toggles a `light-mode` class on the body. CSS variables change the colors, and JavaScript saves the choice in `localStorage`.
+**Q: How does dark mode stay after refresh?**  
+A: JavaScript saves the selected theme in `localStorage` and loads it when the page opens.
+
+**Q: How does search work with the filter?**  
+A: The code checks two things for each card: the selected category and the search text. A card is shown only if both match.
+
+**Q: Does the contact form really send a message?**  
+A: No. It opens the user's email app using a `mailto:` link. The user still sends the email from their own email app.
 
 **Q: What happens if there is no profile picture?**  
-A: The website displays a DK initials placeholder. When `images/profile/profile.jpg` is added, the image automatically replaces the placeholder.
+A: The page shows my `DK` initials placeholder. When `profile.jpg` is added to `images/profile/`, the photo will appear.
 
-**Q: How does the blog filter work?**  
-A: Each button has a category value. JavaScript checks each blog card’s category and shows or hides it based on the selected filter.
-
-**Q: Does the contact form save data to a database?**  
-A: No. It uses `mailto:` to open the user’s email app with the message prepared. There is no backend server.
-
-**Q: Where did you get the images?**  
-A: I used original CSS-based decorative cover art so there are no broken images. I can add my real profile photo later.
-
-**Q: How can you deploy this?**  
-A: I can push it to GitHub and deploy it on Vercel as a static site (no build command needed).
+**Q: Why is there a 404 page?**  
+A: It gives users a friendly message and buttons to go back home or to the blog if they open a wrong link.
 
 ---
 
-## 7. How to Edit the Website (Simple)
+## 9. Short Closing
 
-- To change text: open the corresponding `.html` file and edit the content.
-- To change colors/design: edit `css/style.css` (colors are in the `:root` variables).
-- To change interactive behavior: edit `js/main.js`.
-- To add profile photo: place `profile.jpg` in `images/profile/`.
-
----
-
-## 8. Short Closing Statement
-
-You can end with:
-
-> “CS Journey represents my growth as a Computer Science student. It shows what I learned in school, what I experienced during my OJT, and the direction I want to take as a future web or game developer.”
+> "CS Journey shows my growth as a Computer Science student. It combines my academic reflections, OJT experience, and career goals in one simple website that I can explain, improve, and deploy."

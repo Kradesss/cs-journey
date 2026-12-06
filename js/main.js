@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    CS JOURNEY - MAIN JAVASCRIPT
    Author: Dan Kerubin A. Diarota
    This file handles:

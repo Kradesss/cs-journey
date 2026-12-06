@@ -1,4 +1,4 @@
-﻿# Content Checklist
+# Content Checklist
 
 Use this checklist to review and confirm the website content before final submission or deployment.
 
@@ -51,10 +51,10 @@ The following OJT details are currently used on the website based on the content
 
 ## Featured Projects (verify descriptions)
 
-- [ ] **AI-Assisted Hybrid Work Task Management System** — confirm description is accurate
-- [ ] **Daily Time Record System** — confirm your role/activities are described accurately
-- [ ] **Inventory System** — confirm your role/activities are described accurately
-- [ ] **Fragranza Olio Website** — confirm your role/activities are described accurately
+- [ ] **AI-Assisted Hybrid Work Task Management System** - confirm description is accurate
+- [ ] **Daily Time Record System** - confirm your role/activities are described accurately
+- [ ] **Inventory System** - confirm your role/activities are described accurately
+- [ ] **Fragranza Olio Website** - confirm your role/activities are described accurately
 
 ## Items to Review Before Final Submission
 
@@ -67,15 +67,15 @@ The following OJT details are currently used on the website based on the content
 ### Academic Posts (Editable Drafts - please verify)
 These posts were written as **personal but general reflections** based on the themes you provided. Review them for accuracy:
 
-- [ ] **First Year post** (`blog/first-year-foundations.html`) — confirm it matches your real experience
-- [ ] **Second Year post** (`blog/second-year-growth.html`) — confirm it matches your real experience
-- [ ] **Third Year post** (`blog/third-year-challenges.html`) — confirm it matches your real experience
-- [ ] **Fourth Year post** (`blog/fourth-year-future-goals.html`) — confirm thesis details and wording
+- [ ] **First Year post** (`blog/first-year-foundations.html`) - confirm it matches your real experience
+- [ ] **Second Year post** (`blog/second-year-growth.html`) - confirm it matches your real experience
+- [ ] **Third Year post** (`blog/third-year-challenges.html`) - confirm it matches your real experience
+- [ ] **Fourth Year post** (`blog/fourth-year-future-goals.html`) - confirm thesis details and wording
 
 ### OJT Posts (review for tone/accuracy)
-- [ ] **OJT Post 1** (`blog/ojt-experience.html`) — confirm wording is accurate
-- [ ] **OJT Post 2** (`blog/ojt-learning.html`) — confirm wording is accurate
-- [ ] **OJT Post 3** (`blog/ojt-reflection.html`) — confirm wording is accurate
+- [ ] **OJT Post 1** (`blog/ojt-experience.html`) - confirm wording is accurate
+- [ ] **OJT Post 2** (`blog/ojt-learning.html`) - confirm wording is accurate
+- [ ] **OJT Post 3** (`blog/ojt-reflection.html`) - confirm wording is accurate
 
 ### Deployment
 - [ ] Create the GitHub repository (`cs-journey`) when ready

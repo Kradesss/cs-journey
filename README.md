@@ -1,4 +1,4 @@
-﻿# CS Journey
+# CS Journey
 
 A personal portfolio and blog website by **Dan Kerubin A. Diarota**, a fourth-year BS Computer Science student at **AISAT Dasmariñas**.
 
@@ -24,37 +24,37 @@ This project documents my academic journey, On-the-Job Training (OJT) experience
 - Home page with hero, featured posts, skills preview, and reflection section
 - About page with profile card, skills, goals, timeline, and featured projects
 - Blog listing page with category filter + search (working together)
-- Friendly “no posts found” empty state for blog search/filter
+- Friendly "no posts found" empty state for blog search/filter
 - 8 individual blog post pages (separate HTML files)
 - Article reading progress bar (on blog article pages)
 - Back-to-top button (shows after scrolling)
 - Contact page with email/GitHub links, **Send Email** mailto button, and **Copy Email** button
-- Contact form mailto helper with basic validation (opens the user’s email app; does not send directly)
+- Contact form mailto helper with basic validation (opens the user's email app; does not send directly)
 - Profile image support with automatic initials fallback (`DK`) if no photo is found
 - Original CSS-based decorative cover art (no broken image placeholders)
 - Custom `404.html` page for static hosting
 
 ## Pages
 
-- `index.html` — Home
-- `about.html` — About Me
-- `blog.html` — Blog listing (search + filter)
-- `contact.html` — Contact
-- `404.html` — Custom not-found page
-- `blog/first-year-foundations.html` — First Year reflection
-- `blog/second-year-growth.html` — Second Year reflection
-- `blog/third-year-challenges.html` — Third Year reflection
-- `blog/fourth-year-future-goals.html` — Fourth Year reflection
-- `blog/ojt-experience.html` — OJT: IT Department
-- `blog/ojt-learning.html` — OJT: System development
-- `blog/ojt-reflection.html` — OJT: Website and growth
-- `blog/college-ending.html` — Final reflection
+- `index.html` - Home
+- `about.html` - About Me
+- `blog.html` - Blog listing (search + filter)
+- `contact.html` - Contact
+- `404.html` - Custom not-found page
+- `blog/first-year-foundations.html` - First Year reflection
+- `blog/second-year-growth.html` - Second Year reflection
+- `blog/third-year-challenges.html` - Third Year reflection
+- `blog/fourth-year-future-goals.html` - Fourth Year reflection
+- `blog/ojt-experience.html` - OJT: IT Department
+- `blog/ojt-learning.html` - OJT: System development
+- `blog/ojt-reflection.html` - OJT: Website and growth
+- `blog/college-ending.html` - Final reflection
 
 ## Tech Stack
 
-- **HTML5** — page structure and content
-- **CSS3** — styling, layout, responsive design, and theme colors
-- **Vanilla JavaScript** — menu, theme toggle, blog search/filter, form helper, copy email, progress bar, back-to-top
+- **HTML5** - page structure and content
+- **CSS3** - styling, layout, responsive design, and theme colors
+- **Vanilla JavaScript** - menu, theme toggle, blog search/filter, form helper, copy email, progress bar, back-to-top
 
 No frameworks, no build tools, and no backend are required.
 
@@ -62,31 +62,31 @@ No frameworks, no build tools, and no backend are required.
 
 ```text
 cs-journey/
-├── index.html
-├── about.html
-├── blog.html
-├── contact.html
-├── 404.html
-├── README.md
-├── CONTENT_CHECKLIST.md
-├── TESTING_CHECKLIST.md
-├── RECITATION_GUIDE.md
-├── css/
-│   └── style.css
-├── js/
-│   └── main.js
-├── images/
-│   └── profile/
-│       └── profile.jpg        (add this file yourself)
-└── blog/
-    ├── first-year-foundations.html
-    ├── second-year-growth.html
-    ├── third-year-challenges.html
-    ├── fourth-year-future-goals.html
-    ├── ojt-experience.html
-    ├── ojt-learning.html
-    ├── ojt-reflection.html
-    └── college-ending.html
+|-- index.html
+|-- about.html
+|-- blog.html
+|-- contact.html
+|-- 404.html
+|-- README.md
+|-- CONTENT_CHECKLIST.md
+|-- TESTING_CHECKLIST.md
+|-- RECITATION_GUIDE.md
+|-- css/
+|   `-- style.css
+|-- js/
+|   `-- main.js
+|-- images/
+|   `-- profile/
+|       `-- profile.jpg        (add this file yourself)
+`-- blog/
+    |-- first-year-foundations.html
+    |-- second-year-growth.html
+    |-- third-year-challenges.html
+    |-- fourth-year-future-goals.html
+    |-- ojt-experience.html
+    |-- ojt-learning.html
+    |-- ojt-reflection.html
+    `-- college-ending.html
 ```
 
 ## How to Run Locally
@@ -154,20 +154,18 @@ Vercel can serve `404.html` as the custom not-found page for static sites.
 4. Choose the `main` branch and `/ (root)` folder.
 5. Save and wait for the site to publish.
 
-## GitHub Setup (when you are ready)
+## Git / Deployment Notes
 
-Suggested commands (run inside the project folder):
+- This project folder was already a Git repository during the final fix pass.
+- Do **not** connect to a remote or push until you have created the correct GitHub repository yourself.
+- Suggested commands (only after creating your own repo):
 
 ```bash
-git init
-git add .
-git commit -m "Initial commit: CS Journey website"
-git branch -M main
-git remote add origin https://github.com/Kradesss/cs-journey.git
+git remote add origin https://github.com/<your-username>/<your-repo>.git
 git push -u origin main
 ```
 
-> Only run the remote/push commands after creating the `cs-journey` repository on GitHub. Do not connect to a remote that does not exist.
+> Do not deploy to Vercel until you approve the final local result.
 
 ## Content Notes
 
