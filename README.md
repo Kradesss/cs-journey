@@ -161,18 +161,26 @@ Vercel can serve `404.html` as the custom not-found page for static sites.
 4. Choose the `main` branch and `/ (root)` folder.
 5. Save and wait for the site to publish.
 
+## Live Deployment (Verified)
+
+- **GitHub Repository:** https://github.com/Kradesss/cs-journey
+- **Live Website (Vercel):** https://cs-journey-omega.vercel.app
+
+These links were verified after deployment (all main pages and blog article pages returned HTTP 200).
+
 ## Git / Deployment Notes
 
-- This project folder was already a Git repository during the final fix pass.
-- Do **not** connect to a remote or push until you have created the correct GitHub repository yourself.
-- Suggested commands (only after creating your own repo):
+- The project was pushed to the public GitHub repository above without force-pushing.
+- The live site was deployed to Vercel as a static website.
+- For future updates:
 
 ```bash
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+git add .
+git commit -m "Describe your change"
+git push
 ```
 
-> Do not deploy to Vercel until you approve the final local result.
+> Vercel can redeploy automatically if Git integration is connected; otherwise run a Vercel deploy command from the project folder.
 
 ## Content Notes
 
