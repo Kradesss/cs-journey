@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Dan Kerubin A. Diarota through email, GitHub, or the contact form.">
+  <title>Contact | CS Journey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">CS <span>Journey</span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Switch to light mode">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE HERO ==================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
+      <p class="section-label">Contact</p>
+      <h1 class="section-title">Let's connect.</h1>
+      <p class="hero-description">
+        If you'd like to reach out about my projects, my journey, or future opportunities,
+        feel free to send me a message or connect through the links below.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT CONTENT ==================== -->
+  <section class="section">
+    <div class="container contact-layout">
+      <!-- Contact details -->
+      <div class="contact-card">
+        <h2>Get in touch</h2>
+        <p>
+          I'm always open to learning opportunities, conversations about web or game development,
+          and connections with people in the tech community.
+        </p>
+
+        <div class="contact-links">
+          <div class="contact-link-item">
+            <div class="contact-icon">@</div>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:kevindiarota@gmail.com">kevindiarota@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-link-item">
+            <div class="contact-icon">GH</div>
+            <div>
+              <h3>GitHub</h3>
+              <p><a href="https://github.com/Kradesss" target="_blank" rel="noopener noreferrer">github.com/Kradesss</a></p>
+            </div>
+          </div>
+
+          <div class="contact-link-item">
+            <div class="contact-icon">CS</div>
+            <div>
+              <h3>School</h3>
+              <p>AISAT Dasmariñas<br><span style="color: var(--text-muted);">BS Computer Science, Fourth Year</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+          <h3 style="font-family: Georgia, 'Times New Roman', serif; margin-bottom: 0.5rem;">A quick note</h3>
+          <p style="color: var(--text-muted); margin: 0; font-size: 0.95rem;">
+            This website is part of my personal portfolio and academic journey. The contact form below
+            opens your email app with your message ready to send.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-card">
+        <h2>Send a message</h2>
+        <p>Fill out the form and your email app will open with the message prepared for you.</p>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-note">This form uses your default email app (mailto). No data is stored on a server.</p>
+
+          <div id="formMessage" class="form-message" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">CS <span>Journey</span></a>
+          <p>A personal portfolio and blog by Dan Kerubin A. Diarota, documenting growth as a Computer Science student and aspiring developer.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Kradesss" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:kevindiarota@gmail.com">kevindiarota@gmail.com</a></li>
+            <li><a href="https://github.com/Kradesss/cs-journey" target="_blank" rel="noopener noreferrer">Project Repository (after creation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dan Kerubin A. Diarota. All rights reserved.</p>
+        <p>Built with HTML, CSS, and JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

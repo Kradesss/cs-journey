@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read blog posts about Dan Kerubin A. Diarota's academic journey, OJT experience, and reflections as a Computer Science student.">
+  <title>Blog | CS Journey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">CS <span>Journey</span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Switch to light mode">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE HERO ==================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Blog</p>
+      <p class="section-label">Blog</p>
+      <h1 class="section-title">Stories from my CS journey.</h1>
+      <p class="hero-description">
+        A collection of reflections about my academic growth, my OJT experience, and the lessons
+        that continue to shape me as an aspiring developer.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== BLOG LISTING ==================== -->
+  <section class="section">
+    <div class="container">
+      <!-- Filter buttons -->
+      <div class="filter-bar" aria-label="Blog filters">
+        <button class="filter-btn active" data-filter="all">All Posts</button>
+        <button class="filter-btn" data-filter="academic">Academic</button>
+        <button class="filter-btn" data-filter="ojt">OJT Experience</button>
+        <button class="filter-btn" data-filter="reflection">Reflection</button>
+      </div>
+
+      <!-- Academic group -->
+      <div class="blog-group" data-group="academic">
+        <div class="group-header">
+          <p class="section-label">Academic Journey</p>
+          <h2>College years and growth</h2>
+          <p>Reflections on how each stage of my Computer Science education helped me build skills, confidence, and direction.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card blog-card" data-category="academic">
+            <div class="card-image">
+              <div class="cover-art cover-fundamentals">
+                <span class="cover-art-label">First Year</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">Academic</span>
+                <span class="meta-text">First Year</span>
+              </div>
+              <h3 class="card-title"><a href="blog/first-year-foundations.html">First Year: Learning the Fundamentals</a></h3>
+              <p class="card-text">Adjusting to college life, discovering programming basics, and building the habits that shaped my CS foundation.</p>
+              <a class="read-more" href="blog/first-year-foundations.html">Read Article &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card blog-card" data-category="academic">
+            <div class="card-image">
+              <div class="cover-art cover-coding">
+                <span class="cover-art-label">Second Year</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">Academic</span>
+                <span class="meta-text">Second Year</span>
+              </div>
+              <h3 class="card-title"><a href="blog/second-year-growth.html">Second Year: Developing My Coding Skills</a></h3>
+              <p class="card-text">Strengthening my logic, practicing Python and Java, and learning to treat errors as part of the process.</p>
+              <a class="read-more" href="blog/second-year-growth.html">Read Article &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card blog-card" data-category="academic">
+            <div class="card-image">
+              <div class="cover-art cover-webdev">
+                <span class="cover-art-label">Third Year</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">Academic</span>
+                <span class="meta-text">Third Year</span>
+              </div>
+              <h3 class="card-title"><a href="blog/third-year-challenges.html">Third Year: Exploring Software and Web Development</a></h3>
+              <p class="card-text">Applying programming knowledge through web development, teamwork, and a deeper interest in building useful systems.</p>
+              <a class="read-more" href="blog/third-year-challenges.html">Read Article &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card blog-card" data-category="academic">
+            <div class="card-image">
+              <div class="cover-art cover-thesis">
+                <span class="cover-art-label">Fourth Year</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">Academic</span>
+                <span class="meta-text">Fourth Year</span>
+              </div>
+              <h3 class="card-title"><a href="blog/fourth-year-future-goals.html">Fourth Year: Preparing for the Professional World</a></h3>
+              <p class="card-text">Working on our AI-assisted thesis project and learning how research, planning, and teamwork come together.</p>
+              <a class="read-more" href="blog/fourth-year-future-goals.html">Read Article &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- OJT group -->
+      <div class="blog-group" data-group="ojt">
+        <div class="group-header">
+          <p class="section-label">OJT Experience</p>
+          <h2>Learning in the workplace</h2>
+          <p>Stories from my 504-hour training at Fragranza Olio / P.C.M. Cosmetic Products Trading in Dasmariñas City, Cavite.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card blog-card" data-category="ojt">
+            <div class="card-image">
+              <div class="cover-art cover-ojt1">
+                <span class="cover-art-label">OJT Experience</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge-gold">OJT</span>
+                <span class="meta-text">IT Support</span>
+              </div>
+              <h3 class="card-title"><a href="blog/ojt-experience.html">My First Steps into the IT Department</a></h3>
+              <p class="card-text">Adjusting to a professional environment and learning the importance of patience, responsibility, and communication.</p>
+              <a class="read-more" href="blog/ojt-experience.html">Read Article &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card blog-card" data-category="ojt">
+            <div class="card-image">
+              <div class="cover-art cover-ojt2">
+                <span class="cover-art-label">OJT Experience</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge-gold">OJT</span>
+                <span class="meta-text">System Development</span>
+              </div>
+              <h3 class="card-title"><a href="blog/ojt-learning.html">Developing Systems Beyond the Classroom</a></h3>
+              <p class="card-text">Applying programming and problem-solving skills through Daily Time Record and inventory system activities.</p>
+              <a class="read-more" href="blog/ojt-learning.html">Read Article &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card blog-card" data-category="ojt">
+            <div class="card-image">
+              <div class="cover-art cover-ojt3">
+                <span class="cover-art-label">OJT Experience</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge-gold">OJT</span>
+                <span class="meta-text">Web &amp; Growth</span>
+              </div>
+              <h3 class="card-title"><a href="blog/ojt-reflection.html">Building Websites and Growing as a Developer</a></h3>
+              <p class="card-text">How website improvement tasks and daily responsibilities helped me grow during my 504-hour training.</p>
+              <a class="read-more" href="blog/ojt-reflection.html">Read Article &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Reflection group -->
+      <div class="blog-group" data-group="reflection">
+        <div class="group-header">
+          <p class="section-label">Reflection</p>
+          <h2>Looking back and moving forward</h2>
+          <p>A personal reflection on my growth, my goals, and the journey ahead.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card blog-card" data-category="reflection">
+            <div class="card-image">
+              <div class="cover-art cover-reflection">
+                <span class="cover-art-label">Final Reflection</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">Reflection</span>
+                <span class="meta-text">College Journey</span>
+              </div>
+              <h3 class="card-title"><a href="blog/college-ending.html">Four Years, One Journey, and a New Beginning</a></h3>
+              <p class="card-text">Looking back on the lessons, challenges, and experiences that prepared me for the next chapter of my life.</p>
+              <a class="read-more" href="blog/college-ending.html">Read Article &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">CS <span>Journey</span></a>
+          <p>A personal portfolio and blog by Dan Kerubin A. Diarota, documenting growth as a Computer Science student and aspiring developer.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Kradesss" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:kevindiarota@gmail.com">kevindiarota@gmail.com</a></li>
+            <li><a href="https://github.com/Kradesss/cs-journey" target="_blank" rel="noopener noreferrer">Project Repository (after creation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dan Kerubin A. Diarota. All rights reserved.</p>
+        <p>Built with HTML, CSS, and JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

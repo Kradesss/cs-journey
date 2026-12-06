@@ -1,0 +1,174 @@
+﻿# CS Journey
+
+A personal portfolio and blog website by **Dan Kerubin A. Diarota**, a fourth-year BS Computer Science student at **AISAT Dasmariñas**.
+
+This project documents my academic journey, On-the-Job Training (OJT) experience, and growth as an aspiring web or game developer.
+
+## Live Website
+
+After deployment, the live site should be available at:
+
+- Vercel (recommended): your Vercel project URL
+- GitHub Pages (optional): https://kradesss.github.io/cs-journey/
+
+> Note: The repository/site URLs above should only be used after the repository is actually created and deployed.
+
+## Project Purpose
+
+**CS Journey** was built as a personal portfolio blog to:
+
+- Introduce who I am as a Computer Science student
+- Share reflections from my college journey
+- Document my OJT experience at Fragranza Olio / P.C.M. Cosmetic Products Trading
+- Present my skills, interests, and career goals
+- Provide a simple, professional online presence
+
+## Features
+
+- Royal purple theme with **dark mode as default**
+- Light mode toggle (saved using `localStorage`)
+- Responsive design for desktop, tablet, and mobile
+- Sticky navigation with mobile menu
+- Home page with hero, featured posts, skills preview, and reflection section
+- About page with profile card, skills, goals, timeline, and featured projects
+- Blog listing page with category filter (All / Academic / OJT / Reflection)
+- 8 individual blog post pages
+- Contact page with working email/GitHub links and a mailto contact form
+- Profile image support with automatic initials fallback (`DK`) if no photo is found
+- Original CSS-based decorative cover art (no broken image placeholders)
+
+## Pages
+
+- `index.html` — Home
+- `about.html` — About Me
+- `blog.html` — Blog listing
+- `contact.html` — Contact
+- `blog/first-year-foundations.html` — First Year reflection
+- `blog/second-year-growth.html` — Second Year reflection
+- `blog/third-year-challenges.html` — Third Year reflection
+- `blog/fourth-year-future-goals.html` — Fourth Year reflection
+- `blog/ojt-experience.html` — OJT: IT Department
+- `blog/ojt-learning.html` — OJT: System development
+- `blog/ojt-reflection.html` — OJT: Website and growth
+- `blog/college-ending.html` — Final reflection
+
+## Tech Stack
+
+- **HTML5** — page structure and content
+- **CSS3** — styling, layout, responsive design, and theme colors
+- **Vanilla JavaScript** — mobile menu, theme toggle, blog filter, and form helper
+
+No frameworks, no build tools, and no backend are required.
+
+## Folder Structure
+
+```text
+cs-journey/
+├── index.html
+├── about.html
+├── blog.html
+├── contact.html
+├── README.md
+├── CONTENT_CHECKLIST.md
+├── TESTING_CHECKLIST.md
+├── RECITATION_GUIDE.md
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── images/
+│   └── profile/
+│       └── profile.jpg        (add this file yourself)
+└── blog/
+    ├── first-year-foundations.html
+    ├── second-year-growth.html
+    ├── third-year-challenges.html
+    ├── fourth-year-future-goals.html
+    ├── ojt-experience.html
+    ├── ojt-learning.html
+    ├── ojt-reflection.html
+    └── college-ending.html
+```
+
+## How to Run Locally
+
+Because this is a static website, you can run it in simple ways:
+
+### Option 1: Open directly
+1. Open the project folder.
+2. Double-click `index.html`.
+3. The website will open in your browser.
+
+### Option 2: Use VS Code Live Server (recommended)
+1. Open the folder in VS Code.
+2. Install the **Live Server** extension (if not installed).
+3. Right-click `index.html` and choose **Open with Live Server**.
+
+## How to Add or Replace the Profile Picture
+
+The website is already prepared for a profile photo.
+
+1. Prepare a square image (recommended: at least **500 x 500 px**).
+2. Name the file exactly: `profile.jpg`.
+3. Place it in this folder:
+   ```text
+   images/profile/profile.jpg
+   ```
+4. Refresh the website.
+
+If `profile.jpg` exists, the site will display it automatically.  
+If it does not exist, the site will show the **DK** initials placeholder (no broken image).
+
+## How to Edit Content
+
+- **Personal info / text:** edit the HTML files (`index.html`, `about.html`, `contact.html`, and files in `blog/`).
+- **Colors / layout / styles:** edit `css/style.css`.
+- **Menu, dark mode, filter, form behavior:** edit `js/main.js`.
+
+The code includes comments to make it easier to understand during recitation.
+
+## Deployment (Free)
+
+### Deploy to Vercel (recommended)
+1. Create a GitHub repository named `cs-journey` (or your preferred name).
+2. Push this project to GitHub.
+3. Go to [Vercel](https://vercel.com) and sign in with GitHub.
+4. Click **Add New Project** and import the repository.
+5. Framework preset: **Other** (no build command needed).
+6. Click **Deploy**.
+
+### Deploy to GitHub Pages (alternative)
+1. Push the project to a GitHub repository.
+2. In GitHub, go to **Settings > Pages**.
+3. Under "Source", select **Deploy from a branch**.
+4. Choose the `main` branch and `/ (root)` folder.
+5. Save and wait for the site to publish.
+
+## GitHub Setup (when you are ready)
+
+Suggested commands (run inside the project folder):
+
+```bash
+git init
+git add .
+git commit -m "Initial commit: CS Journey website"
+git branch -M main
+git remote add origin https://github.com/Kradesss/cs-journey.git
+git push -u origin main
+```
+
+> Only run the remote/push commands after creating the `cs-journey` repository on GitHub.
+
+## Content Notes
+
+- The OJT posts and final reflection are based on the actual OJT information provided.
+- The first-year to third-year academic posts are written as editable drafts and should be reviewed for personal accuracy before final submission.
+- No fake screenshots, fake metrics, or unverified claims were added.
+
+## Author
+
+**Dan Kerubin A. Diarota**  
+BS Computer Science, Fourth Year  
+AISAT Dasmariñas  
+GitHub: [Kradesss](https://github.com/Kradesss)  
+Email: [kevindiarota@gmail.com](mailto:kevindiarota@gmail.com)
