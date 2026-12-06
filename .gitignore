@@ -1,0 +1,25 @@
+﻿# .gitignore for a simple static website project
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs / temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local caches / tooling
+.vercel/
+node_modules/
+.cache/
+
+# Project test artifacts (screenshots/logs from local testing)
+test-screenshots/
+
+# Local python cache (if any)
+__pycache__/
+*.pyc
