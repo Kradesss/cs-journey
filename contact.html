@@ -27,6 +27,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- ==================== PAGE HERO ==================== -->
   <section class="page-hero">
     <div class="container">
@@ -56,7 +57,12 @@
             <div class="contact-icon">@</div>
             <div>
               <h3>Email</h3>
-              <p><a href="mailto:kevindiarota@gmail.com">kevindiarota@gmail.com</a></p>
+              <p><a class="inline-email" href="mailto:kevindiarota@gmail.com">kevindiarota@gmail.com</a></p>
+              <div class="contact-actions">
+                <a class="btn btn-primary btn-small" href="mailto:kevindiarota@gmail.com">Send Email</a>
+                <button type="button" class="btn btn-outline btn-small" id="copyEmailBtn" data-email="kevindiarota@gmail.com">Copy Email</button>
+              </div>
+              <p id="copyMessage" class="copy-message" aria-live="polite"></p>
             </div>
           </div>
 
@@ -80,13 +86,13 @@
         <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
           <h3 style="font-family: Georgia, 'Times New Roman', serif; margin-bottom: 0.5rem;">A quick note</h3>
           <p style="color: var(--text-muted); margin: 0; font-size: 0.95rem;">
-            This website is part of my personal portfolio and academic journey. The contact form below
-            opens your email app with your message ready to send.
+            This website is part of my personal portfolio and academic journey. The form on this page opens your email app
+            with a prepared message. It does not send messages directly from this website.
           </p>
         </div>
       </div>
 
-      <!-- Contact form -->
+      <!-- Contact form (mailto helper) -->
       <div class="contact-card">
         <h2>Send a message</h2>
         <p>Fill out the form and your email app will open with the message prepared for you.</p>
@@ -112,14 +118,16 @@
             <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary">Send Message</button>
-          <p class="form-note">This form uses your default email app (mailto). No data is stored on a server.</p>
+          <button type="submit" class="btn btn-primary">Open Email Draft</button>
+          <p class="form-note">This form uses your default email app (mailto). It does not send messages directly or store data on a server.</p>
 
           <div id="formMessage" class="form-message" aria-live="polite"></div>
         </form>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
@@ -143,7 +151,6 @@
           <ul class="footer-links">
             <li><a href="https://github.com/Kradesss" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:kevindiarota@gmail.com">kevindiarota@gmail.com</a></li>
-            <li><a href="https://github.com/Kradesss/cs-journey" target="_blank" rel="noopener noreferrer">Project Repository (after creation)</a></li>
           </ul>
         </div>
       </div>
@@ -154,6 +161,7 @@
     </div>
   </footer>
 
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑ Top</button>
   <script src="js/main.js"></script>
 </body>
 </html>

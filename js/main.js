@@ -5,8 +5,11 @@
    1. Mobile navigation menu
    2. Dark/Light mode toggle (saved in localStorage)
    3. Profile image fallback (show initials if image is missing)
-   4. Blog category filter
+   4. Blog search + category filter (working together)
    5. Contact form mailto helper
+   6. Copy Email button
+   7. Reading progress bar (article pages)
+   8. Back-to-top button
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -15,6 +18,9 @@ document.addEventListener("DOMContentLoaded", function () {
   setupProfileImageFallback();
   setupBlogFilter();
   setupContactForm();
+  setupCopyEmail();
+  setupReadingProgress();
+  setupBackToTop();
 });
 
 /* ---------- 1. MOBILE MENU ---------- */
@@ -30,13 +36,15 @@ function setupMobileMenu() {
   menuButton.addEventListener("click", function () {
     navLinks.classList.toggle("open");
 
-    // Update button text for clarity
+    // Update button text and aria-label for accessibility
     if (navLinks.classList.contains("open")) {
       menuButton.textContent = "Close";
       menuButton.setAttribute("aria-expanded", "true");
+      menuButton.setAttribute("aria-label", "Close menu");
     } else {
       menuButton.textContent = "Menu";
       menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
     }
   });
 
@@ -47,6 +55,7 @@ function setupMobileMenu() {
       navLinks.classList.remove("open");
       menuButton.textContent = "Menu";
       menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
     });
   });
 }
@@ -95,15 +104,28 @@ function updateThemeButtonText(button) {
 }
 
 /* ---------- 3. PROFILE IMAGE FALLBACK ---------- */
-/* If profile.jpg exists, show it. If not, keep the DK initials placeholder. */
+/* If profile.jpg exists, show it. If not, keep the DK initials placeholder.
+   We set the image src from data-src using JavaScript to avoid an unnecessary
+   failed image request when no photo has been added yet. */
 function setupProfileImageFallback() {
   var profileImages = document.querySelectorAll(".profile-photo");
 
   profileImages.forEach(function (img) {
+    var placeholder = img.parentElement.querySelector(".profile-placeholder");
+    var imagePath = img.getAttribute("data-src") || img.getAttribute("src");
+
+    // If there is no path, keep the placeholder visible
+    if (!imagePath) {
+      img.style.display = "none";
+      if (placeholder) {
+        placeholder.style.display = "flex";
+      }
+      return;
+    }
+
     // When the image loads successfully, show it and hide the placeholder
     img.addEventListener("load", function () {
       img.style.display = "block";
-      var placeholder = img.parentElement.querySelector(".profile-placeholder");
       if (placeholder) {
         placeholder.style.display = "none";
       }
@@ -112,34 +134,99 @@ function setupProfileImageFallback() {
     // When the image is missing, keep the initials placeholder visible
     img.addEventListener("error", function () {
       img.style.display = "none";
-      var placeholder = img.parentElement.querySelector(".profile-placeholder");
+      img.removeAttribute("src");
       if (placeholder) {
         placeholder.style.display = "flex";
       }
     });
 
-    // If the browser already cached the image, trigger the load handler
-    if (img.complete && img.naturalWidth > 0) {
-      img.dispatchEvent(new Event("load"));
-    }
+    // Start loading the image
+    img.src = imagePath;
   });
 }
 
-/* ---------- 4. BLOG FILTER ---------- */
-/* Filters blog cards by category on the blog page. */
+/* ---------- 4. BLOG SEARCH + CATEGORY FILTER ---------- */
+/* Filters blog cards by category AND search text (title/description).
+   Both work together: a card must match the category and the search. */
 function setupBlogFilter() {
   var filterButtons = document.querySelectorAll(".filter-btn");
   var blogCards = document.querySelectorAll(".blog-card");
   var blogGroups = document.querySelectorAll(".blog-group");
+  var searchInput = document.getElementById("blogSearch");
+  var emptyState = document.getElementById("emptyState");
+  var resultsCount = document.getElementById("resultsCount");
 
-  // Only run on pages that have filter buttons
-  if (filterButtons.length === 0) {
+  // Only run on pages that have blog cards
+  if (blogCards.length === 0) {
     return;
   }
 
+  var selectedCategory = "all";
+
+  // Apply both filters whenever category or search changes
+  function applyBlogFilters() {
+    var searchText = "";
+    if (searchInput) {
+      searchText = searchInput.value.toLowerCase().trim();
+    }
+
+    var visibleCount = 0;
+
+    blogCards.forEach(function (card) {
+      var cardCategory = card.getAttribute("data-category");
+      var titleElement = card.querySelector(".card-title");
+      var textElement = card.querySelector(".card-text");
+      var titleText = titleElement ? titleElement.textContent.toLowerCase() : "";
+      var descriptionText = textElement ? textElement.textContent.toLowerCase() : "";
+
+      var matchesCategory = (selectedCategory === "all" || cardCategory === selectedCategory);
+      var matchesSearch = (searchText === "" || titleText.indexOf(searchText) !== -1 || descriptionText.indexOf(searchText) !== -1);
+
+      if (matchesCategory && matchesSearch) {
+        card.style.display = "";
+        visibleCount++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    // Hide a group heading if all its cards are hidden
+    blogGroups.forEach(function (group) {
+      var visibleCards = group.querySelectorAll(".blog-card");
+      var hasVisible = false;
+
+      visibleCards.forEach(function (card) {
+        if (card.style.display !== "none") {
+          hasVisible = true;
+        }
+      });
+
+      group.style.display = hasVisible ? "" : "none";
+    });
+
+    // Show a friendly empty-state message when nothing matches
+    if (emptyState) {
+      if (visibleCount === 0) {
+        emptyState.classList.add("show");
+      } else {
+        emptyState.classList.remove("show");
+      }
+    }
+
+    // Show a simple results count
+    if (resultsCount) {
+      if (searchText === "" && selectedCategory === "all") {
+        resultsCount.textContent = "Showing all " + blogCards.length + " posts.";
+      } else {
+        resultsCount.textContent = "Showing " + visibleCount + " of " + blogCards.length + " posts.";
+      }
+    }
+  }
+
+  // Category button clicks
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      var selectedCategory = button.getAttribute("data-filter");
+      selectedCategory = button.getAttribute("data-filter");
 
       // Update active button style
       filterButtons.forEach(function (btn) {
@@ -147,36 +234,23 @@ function setupBlogFilter() {
       });
       button.classList.add("active");
 
-      // Show/hide cards based on category
-      blogCards.forEach(function (card) {
-        var cardCategory = card.getAttribute("data-category");
-
-        if (selectedCategory === "all" || cardCategory === selectedCategory) {
-          card.style.display = "";
-        } else {
-          card.style.display = "none";
-        }
-      });
-
-      // Hide a group heading if all its cards are hidden
-      blogGroups.forEach(function (group) {
-        var groupCategory = group.getAttribute("data-group");
-        var visibleCards = group.querySelectorAll(".blog-card:not([style*='display: none'])");
-
-        if (selectedCategory === "all" || groupCategory === selectedCategory) {
-          // Show group if it has any visible cards
-          group.style.display = visibleCards.length === 0 ? "none" : "";
-        } else {
-          group.style.display = "none";
-        }
-      });
+      applyBlogFilters();
     });
   });
-}
 
+  // Search input typing
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      applyBlogFilters();
+    });
+  }
+
+  // Run once on page load so the count is correct
+  applyBlogFilters();
+}
 /* ---------- 5. CONTACT FORM (MAILTO) ---------- */
 /* This creates an email draft using the user's default email app.
-   It does not send data to a server. */
+   It does not send data to a server and does not claim the message was sent. */
 function setupContactForm() {
   var form = document.getElementById("contactForm");
   var formMessage = document.getElementById("formMessage");
@@ -194,9 +268,16 @@ function setupContactForm() {
     var subject = document.getElementById("subject").value.trim();
     var message = document.getElementById("message").value.trim();
 
-    // Simple validation
+    // Simple validation (including basic email format check)
     if (name === "" || email === "" || subject === "" || message === "") {
-      showFormMessage("Please fill in all fields before sending.", "error");
+      showFormMessage("Please fill in all fields before opening your email draft.", "error");
+      return;
+    }
+
+    // Basic email format check (simple and easy to explain)
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      showFormMessage("Please enter a valid email address (example: name@example.com).", "error");
       return;
     }
 
@@ -209,15 +290,128 @@ function setupContactForm() {
           + "Message:\n" + message
         );
 
-    // Open the user's email app
+    // Open the user's email app with a prepared draft
     window.location.href = mailtoLink;
 
-    showFormMessage("Your email app should open with your message ready to send.", "success");
-    form.reset();
+    showFormMessage("Your email app should open with a draft message. Please review and send it from your email app.", "success");
   });
 
   function showFormMessage(text, type) {
     formMessage.textContent = text;
     formMessage.className = "form-message " + type;
   }
+}
+
+/* ---------- 6. COPY EMAIL BUTTON ---------- */
+/* Copies the email address to the clipboard and shows a confirmation message. */
+function setupCopyEmail() {
+  var copyButton = document.getElementById("copyEmailBtn");
+  var copyMessage = document.getElementById("copyMessage");
+
+  if (!copyButton || !copyMessage) {
+    return;
+  }
+
+  copyButton.addEventListener("click", function () {
+    var emailToCopy = copyButton.getAttribute("data-email") || "kevindiarota@gmail.com";
+
+    // Use the modern clipboard API when available
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(emailToCopy).then(function () {
+        showCopyMessage("Email copied: " + emailToCopy, "success");
+      }).catch(function () {
+        copyUsingFallback(emailToCopy);
+      });
+    } else {
+      // Fallback for older browsers
+      copyUsingFallback(emailToCopy);
+    }
+  });
+
+  /* Fallback copy method using a temporary textarea */
+  function copyUsingFallback(text) {
+    var tempInput = document.createElement("textarea");
+    tempInput.value = text;
+    tempInput.setAttribute("readonly", "");
+    tempInput.style.position = "absolute";
+    tempInput.style.left = "-9999px";
+    document.body.appendChild(tempInput);
+    tempInput.select();
+
+    try {
+      var copied = document.execCommand("copy");
+      if (copied) {
+        showCopyMessage("Email copied: " + text, "success");
+      } else {
+        showCopyMessage("Could not copy automatically. Please copy the email manually: " + text, "error");
+      }
+    } catch (error) {
+      showCopyMessage("Could not copy automatically. Please copy the email manually: " + text, "error");
+    }
+
+    document.body.removeChild(tempInput);
+  }
+
+  function showCopyMessage(text, type) {
+    copyMessage.textContent = text;
+    copyMessage.className = "copy-message " + type;
+  }
+}
+
+/* ---------- 7. READING PROGRESS BAR (ARTICLE PAGES) ---------- */
+/* Updates the top progress bar based on how far the page has been scrolled. */
+function setupReadingProgress() {
+  var progressBar = document.getElementById("readingProgressBar");
+
+  if (!progressBar) {
+    return;
+  }
+
+  function updateProgress() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (pageHeight <= 0) {
+      progressBar.style.width = "0%";
+      return;
+    }
+
+    var progress = (scrollTop / pageHeight) * 100;
+    if (progress < 0) { progress = 0; }
+    if (progress > 100) { progress = 100; }
+
+    progressBar.style.width = progress + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress);
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+}
+
+/* ---------- 8. BACK TO TOP BUTTON ---------- */
+/* Shows a button after scrolling down and scrolls smoothly to the top. */
+function setupBackToTop() {
+  var backToTopButton = document.getElementById("backToTop");
+
+  if (!backToTopButton) {
+    return;
+  }
+
+  function toggleBackToTop() {
+    if (window.scrollY > 350) {
+      backToTopButton.classList.add("show");
+    } else {
+      backToTopButton.classList.remove("show");
+    }
+  }
+
+  backToTopButton.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  window.addEventListener("scroll", toggleBackToTop);
+  toggleBackToTop();
 }
