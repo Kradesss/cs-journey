@@ -114,7 +114,7 @@ Then open `http://localhost:8000`.
 
 ## How to Add or Replace the Profile Picture
 
-The website is already prepared for a profile photo.
+The website is already prepared for a profile photo and currently uses a **DK initials placeholder** (no broken image request).
 
 1. Prepare a square image (recommended: at least **500 x 500 px**).
 2. Name the file exactly: `profile.jpg`.
@@ -122,10 +122,17 @@ The website is already prepared for a profile photo.
    ```text
    images/profile/profile.jpg
    ```
-4. Refresh the website.
+4. In `index.html` and `about.html`, find the profile image tag and change:
+   ```html
+   data-src=""
+   ```
+   to:
+   ```html
+   data-src="images/profile/profile.jpg"
+   ```
+5. Refresh the website.
 
-If `profile.jpg` exists, the site will display it automatically.  
-If it does not exist, the site will show the **DK** initials placeholder (no broken image icon).
+If the image loads, it will replace the DK placeholder automatically. If the file is missing, the DK placeholder stays visible.
 
 ## How to Edit Content
 
