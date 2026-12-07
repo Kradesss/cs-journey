@@ -13,7 +13,6 @@
   <header class="site-header">
     <div class="container nav">
       <a class="logo" href="../index.html">CS <span>Journey</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="../index.html">Home</a></li>
@@ -23,7 +22,14 @@
         </ul>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Switch to light mode">Light Mode</button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <button class="theme-toggle" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Light Mode</span>
+        </button>
       </div>
     </div>
   </header>
@@ -42,7 +48,7 @@
     <div class="container article-layout">
       <article class="article-main">
         <div class="article-hero-image">
-          <div class="cover-art cover-reflection" style="height: 380px;">
+          <div class="cover-art cover-reflection">
             <span class="cover-art-label">Final Reflection</span>
           </div>
         </div>
@@ -52,7 +58,6 @@
             <span class="badge">Reflection</span>
             <span class="meta-text">College Journey</span>
           </div>
-          <p class="article-title">Four Years, One Journey, and a New Beginning</p>
           <p class="article-subtitle">A reflection on growth, challenges, and the road ahead.</p>
           <div class="article-info">
             <span>By Dan Kerubin A. Diarota</span>
@@ -142,7 +147,7 @@
         <div class="sidebar-card">
           <h3>About the Author</h3>
           <div class="sidebar-author">
-            <div class="mini-avatar">DK</div>
+            <div class="mini-avatar"><span aria-hidden="true">DK</span><img class="mini-avatar-img" src="../assets/images/cs-journey-photos/profile.webp" alt="" width="54" height="54" loading="lazy"></div>
             <div>
               <h4>Dan Kerubin A. Diarota</h4>
               <p>BS Computer Science, AISAT Dasmariñas</p>

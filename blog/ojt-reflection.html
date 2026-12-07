@@ -13,7 +13,6 @@
   <header class="site-header">
     <div class="container nav">
       <a class="logo" href="../index.html">CS <span>Journey</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="../index.html">Home</a></li>
@@ -23,7 +22,14 @@
         </ul>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Switch to light mode">Light Mode</button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <button class="theme-toggle" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Light Mode</span>
+        </button>
       </div>
     </div>
   </header>
@@ -42,7 +48,7 @@
     <div class="container article-layout">
       <article class="article-main">
         <div class="article-hero-image">
-          <div class="cover-art cover-ojt3" style="height: 380px;">
+          <div class="cover-art cover-ojt3">
             <span class="cover-art-label">OJT - Web &amp; Growth</span>
           </div>
         </div>
@@ -52,7 +58,6 @@
             <span class="badge badge-gold">OJT</span>
             <span class="meta-text">Website Development</span>
           </div>
-          <p class="article-title">Building Websites and Growing as a Developer</p>
           <p class="article-subtitle">Lessons from my 500-hour training experience.</p>
           <div class="article-info">
             <span>By Dan Kerubin A. Diarota</span>
@@ -85,6 +90,19 @@
             confusion.
           </p>
 
+          <figure class="content-figure content-figure--compact">
+            <img src="../assets/images/cs-journey-photos/coding-experience.webp" alt="Applying programming knowledge in a practical working environment" width="356" height="267" loading="lazy">
+            <figcaption>Applying programming knowledge in a practical working environment.</figcaption>
+          </figure>
+
+          <figure class="project-showcase">
+            <img src="../assets/images/cs-journey-photos/fragranza-website.webp" alt="Screenshot of the Fragranza Olio website homepage" width="1600" height="738" loading="lazy">
+            <figcaption>
+              <p class="project-caption-text">A company website showcasing fragrance products through an elegant black-and-gold visual identity.</p>
+              <a class="read-more" href="https://fragranzaolio.com/" target="_blank" rel="noopener noreferrer">Visit Website &rarr;</a>
+            </figcaption>
+          </figure>
+
           <h2>Growing Beyond Technical Skills</h2>
           <p>
             My OJT experience also helped me develop professional qualities beyond technical skills. Working on different
@@ -96,6 +114,12 @@
             training program. The experience provided valuable opportunities to apply academic knowledge while learning
             about actual IT responsibilities.
           </p>
+
+          <figure class="content-figure content-figure--portrait">
+            <img src="../assets/images/cs-journey-photos/team-memories.webp" alt="Dan with fellow students sharing memorable moments during the learning journey" width="900" height="1200" loading="lazy">
+            <figcaption>Memorable moments with my fellow students throughout the learning journey.</figcaption>
+          </figure>
+
           <p>
             As an aspiring web developer or game developer, I consider this experience an important step in my professional
             growth. It strengthened my interest in development and encouraged me to continue learning, practicing, and
@@ -131,6 +155,17 @@
             <span style="color: var(--text-muted); font-size: 0.92rem;"><strong style="color: var(--text);">Department:</strong> IT Department</span>
             <span style="color: var(--text-muted); font-size: 0.92rem;"><strong style="color: var(--text);">Period:</strong> 2026 (see CONTENT_CHECKLIST.md for exact dates)</span>
             <span style="color: var(--text-muted); font-size: 0.92rem;"><strong style="color: var(--text);">Hours:</strong> 500 hours (required)</span>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>About the Author</h3>
+          <div class="sidebar-author">
+            <div class="mini-avatar"><span aria-hidden="true">DK</span><img class="mini-avatar-img" src="../assets/images/cs-journey-photos/profile.webp" alt="" width="54" height="54" loading="lazy"></div>
+            <div>
+              <h4>Dan Kerubin A. Diarota</h4>
+              <p>BS Computer Science, AISAT Dasmariñas</p>
+            </div>
           </div>
         </div>
       </aside>

@@ -12,9 +12,6 @@
   <header class="site-header">
     <div class="container nav">
       <a class="logo" href="index.html">CS <span>Journey</span></a>
-
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
-
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="index.html" class="active">Home</a></li>
@@ -25,7 +22,14 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Switch to light mode">Light Mode</button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <button class="theme-toggle" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Light Mode</span>
+        </button>
       </div>
     </div>
   </header>
@@ -64,10 +68,8 @@
 
       <div class="hero-visual">
         <div class="profile-card">
-          <!-- The image below will show when you add images/profile/profile.jpg -->
-          <img data-src="" alt="Profile photo of Dan Kerubin A. Diarota" class="profile-photo">
-          <!-- To add your photo: put profile.jpg in images/profile/ then change data-src="" to data-src="images/profile/profile.jpg" -->>
-          <!-- This initials placeholder shows when no photo is available -->
+          <img data-src="assets/images/cs-journey-photos/profile.webp" alt="Formal portrait of Dan Kerubin A. Diarota" class="profile-photo" width="640" height="640" fetchpriority="high">
+          <!-- The DK initials remain as a fallback if the photo cannot load. -->
           <div class="profile-placeholder" aria-label="Profile placeholder with initials DK">DK</div>
 
           <h2>Dan Kerubin A. Diarota</h2>
@@ -164,9 +166,7 @@
         <!-- OJT Card 1 -->
         <article class="card">
           <div class="card-image">
-            <div class="cover-art cover-ojt1">
-              <span class="cover-art-label">OJT Experience</span>
-            </div>
+            <img src="assets/images/cs-journey-photos/computer-maintenance.webp" alt="Cleaning and maintaining computer hardware during OJT" width="900" height="1200" loading="lazy">
           </div>
           <div class="card-body">
             <div class="card-meta">

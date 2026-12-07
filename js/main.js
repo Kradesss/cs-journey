@@ -36,13 +36,12 @@ function setupMobileMenu() {
   menuButton.addEventListener("click", function () {
     navLinks.classList.toggle("open");
 
-    // Update button text and aria-label for accessibility
+    // The hamburger icon turns into an X through CSS.
+    // Only the accessible state and label need to change here.
     if (navLinks.classList.contains("open")) {
-      menuButton.textContent = "Close";
       menuButton.setAttribute("aria-expanded", "true");
       menuButton.setAttribute("aria-label", "Close menu");
     } else {
-      menuButton.textContent = "Menu";
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Open menu");
     }
@@ -53,10 +52,19 @@ function setupMobileMenu() {
   links.forEach(function (link) {
     link.addEventListener("click", function () {
       navLinks.classList.remove("open");
-      menuButton.textContent = "Menu";
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Open menu");
     });
+  });
+
+  // Escape closes the menu and returns focus to the toggle button.
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
+      menuButton.focus();
+    }
   });
 }
 
@@ -94,19 +102,28 @@ function setupThemeToggle() {
 
 /* Updates the button label based on the current theme. */
 function updateThemeButtonText(button) {
+  var textLabel = button.querySelector(".theme-toggle-text");
+
   if (document.body.classList.contains("light-mode")) {
-    button.textContent = "Dark Mode";
+    if (textLabel) {
+      textLabel.textContent = "Dark Mode";
+    } else {
+      button.textContent = "Dark Mode";
+    }
     button.setAttribute("aria-label", "Switch to dark mode");
   } else {
-    button.textContent = "Light Mode";
+    if (textLabel) {
+      textLabel.textContent = "Light Mode";
+    } else {
+      button.textContent = "Light Mode";
+    }
     button.setAttribute("aria-label", "Switch to light mode");
   }
 }
 
 /* ---------- 3. PROFILE IMAGE FALLBACK ---------- */
-/* If profile.jpg exists, show it. If not, keep the DK initials placeholder.
-   We set the image src from data-src using JavaScript to avoid an unnecessary
-   failed image request when no photo has been added yet. */
+/* The portrait loads normally when available. If it is missing, the DK initials
+   placeholder stays visible. Small author avatars also fall back to "DK". */
 function setupProfileImageFallback() {
   var profileImages = document.querySelectorAll(".profile-photo");
 
@@ -114,34 +131,59 @@ function setupProfileImageFallback() {
     var placeholder = img.parentElement.querySelector(".profile-placeholder");
     var imagePath = img.getAttribute("data-src") || img.getAttribute("src");
 
-    // If there is no path, keep the placeholder visible
-    if (!imagePath) {
-      img.style.display = "none";
-      if (placeholder) {
-        placeholder.style.display = "flex";
-      }
-      return;
-    }
-
-    // When the image loads successfully, show it and hide the placeholder
-    img.addEventListener("load", function () {
+    function showImage() {
       img.style.display = "block";
       if (placeholder) {
         placeholder.style.display = "none";
       }
-    });
+    }
 
-    // When the image is missing, keep the initials placeholder visible
-    img.addEventListener("error", function () {
+    function showPlaceholder() {
       img.style.display = "none";
       img.removeAttribute("src");
       if (placeholder) {
         placeholder.style.display = "flex";
       }
-    });
+    }
 
-    // Start loading the image
-    img.src = imagePath;
+    // If there is no path, keep the placeholder visible
+    if (!imagePath) {
+      showPlaceholder();
+      return;
+    }
+
+    // When the image loads successfully, show it and hide the placeholder
+    img.addEventListener("load", showImage);
+
+    // When the image is missing, keep the initials placeholder visible
+    img.addEventListener("error", showPlaceholder);
+
+    // Start loading the image (unless a cached image has already finished)
+    if (img.getAttribute("src") === imagePath && img.complete) {
+      if (img.naturalWidth > 0) {
+        showImage();
+      } else {
+        showPlaceholder();
+      }
+    } else {
+      img.src = imagePath;
+    }
+  });
+
+  // Small author avatars: on failure, remove the image so the DK initials
+  // underneath remain visible.
+  document.querySelectorAll(".mini-avatar-img").forEach(function (img) {
+    function removeBrokenImage() {
+      if (img.parentElement) {
+        img.parentElement.removeChild(img);
+      }
+    }
+
+    img.addEventListener("error", removeBrokenImage);
+
+    if (img.complete && img.naturalWidth === 0) {
+      removeBrokenImage();
+    }
   });
 }
 

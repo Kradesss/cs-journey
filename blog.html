@@ -12,7 +12,6 @@
   <header class="site-header">
     <div class="container nav">
       <a class="logo" href="index.html">CS <span>Journey</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="index.html">Home</a></li>
@@ -22,7 +21,14 @@
         </ul>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Switch to light mode">Light Mode</button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <button class="theme-toggle" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Light Mode</span>
+        </button>
       </div>
     </div>
   </header>
@@ -150,9 +156,7 @@
         <div class="card-grid">
           <article class="card blog-card" data-category="ojt">
             <div class="card-image">
-              <div class="cover-art cover-ojt1">
-                <span class="cover-art-label">OJT Experience</span>
-              </div>
+              <img src="assets/images/cs-journey-photos/computer-maintenance.webp" alt="Cleaning and maintaining computer hardware during OJT" width="900" height="1200" loading="lazy">
             </div>
             <div class="card-body">
               <div class="card-meta">
